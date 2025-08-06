@@ -1,0 +1,48 @@
+<div mat-dialog-title style="text-align: center;">
+    How did it go?
+</div>
+
+<div  mat-dialog-content>
+
+    <form (ngSubmit)="onSubmit()">
+
+        <mat-label>Rating</mat-label>
+        <div class="starButtons">
+            <button 
+                *ngFor="let s of stars; let i = index"
+                mat-icon-button
+                type="button"
+                (click)="setRating(i+1)"
+                (mouseenter)="hoverRating = i + 1"
+                (mouseleave)="hoverRating = 0"
+                [color]="(hoverRating || rating) >= i + 1 ? 'warn' : undefined"
+            >
+                <mat-icon>cake</mat-icon>
+            </button>
+        </div>
+
+        <mat-label>Feedback</mat-label>
+        <mat-form-field >
+            <textarea name="Feedback" matInput [(ngModel)] ="formResult.feedback" ></textarea>
+
+        </mat-form-field>
+
+        <!-- <p>Your rating: {{ rating }}</p>  -->
+        
+        <mat-radio-group name="Success" [(ngModel)] ="formResult.success">
+            <mat-label>Would you consider it a success?</mat-label>
+            <mat-radio-button [value]="false">No</mat-radio-button>
+            <mat-radio-button [value]="true">Yes</mat-radio-button>
+
+        </mat-radio-group>
+
+
+        <button mat-button type="submit" class="submitButton">Submit</button>
+
+        @if(patch === true){
+            <button style="margin-top: 5px;" type="button" mat-button  (click)="deleteEntry()"><mat-icon>delete</mat-icon>Delete Entry</button>
+        }
+
+    </form>
+
+</div>

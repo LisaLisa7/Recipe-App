@@ -1,0 +1,21 @@
+@use 'theme/custom-theme' as *;
+
+
+
+
+@font-face {
+    font-family: 'CustomFont';
+    src: url('assets/fonts/Cookiemonster-gv11.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+
+/*
+body{
+    background-color: rgb(215, 168, 213);
+}
+*/
+

@@ -1,0 +1,64 @@
+.entriesContainer{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,200px);
+    gap: 50px;
+    margin: 20px;
+    
+}
+
+.entry-card{
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    min-width: 200px;
+    width: auto;
+
+    min-height: 200px;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+}
+
+.entry-card:hover{
+    transform: scale(1.1);
+    cursor: pointer;
+    .deleteButton{
+        visibility: visible;
+    }
+}
+
+p{
+    margin-top: 10px;
+}
+
+
+.ratingContainer{
+    display: flex;
+    flex-direction: row;
+    //justify-content: center;
+}
+
+.successIcon{
+    bottom: 0.5rem;
+    right: 0.5rem;
+    position:absolute;
+    transform: scale(1.2);
+}
+
+.deleteButton{
+    background: none;
+    border: none;
+    visibility: hidden;
+
+    :hover{
+        cursor: pointer;
+        transform: scale(1.2);
+    }
+}

@@ -1,0 +1,110 @@
+
+<div class="recipesToolbar">
+    
+
+    <button mat-icon-button [matMenuTriggerFor]="menu"><mat-icon>menu</mat-icon></button>
+    <mat-menu #menu="matMenu">
+        <button mat-menu-item class="addRecipeButton" (click)="openNewRecipeDialog()">
+            <mat-icon>add</mat-icon>New recipe
+        </button>
+    </mat-menu>
+
+    <div class="searchBarContainer">
+
+        <form>
+            <mat-form-field>
+                <input matInput type="search" name="searchQuerry" [(ngModel)]="searchQuerry">
+                <button matSuffix mat-icon-button aria-label="Search" (click)="loadFilteredData(page,limit)" >
+                    <mat-icon >search</mat-icon>
+                </button>
+            </mat-form-field>
+        </form>
+
+        <button mat-icon-button class="filterButton"  [mat-menu-trigger-for]="menuFilter"><img src="/assets/filter.svg"></button>
+        <mat-menu  #menuFilter="matMenu" >
+
+            <div (click)="$event.stopPropagation()">
+
+                <form [formGroup]="filterForm">
+
+
+                    <h4>Categories</h4>
+                    
+                    <mat-selection-list  formControlName="categories" color="primary" multiple>
+                    @for( i of typeOptions; track i){
+                            <mat-list-option [value]="i">{{i}}</mat-list-option>
+                        }
+                    </mat-selection-list>
+                    
+                    <h4>Difficulties</h4>
+                    <mat-selection-list formControlName="difficulties" color="primary" multiple>
+                    @for( i of difficulties; track i){
+                            <mat-list-option [value]="i">{{i}}</mat-list-option>
+                        }
+                    </mat-selection-list>
+
+                </form>
+
+            
+
+                <button mat-button color="primary" (click)="applyFilters()">Apply</button>
+
+            </div>
+            
+
+
+
+        </mat-menu>
+
+
+    </div>
+
+
+</div>
+
+<div class="breadcrumb">
+    <span (click)="clearTag()" style="cursor:pointer;">All</span>
+
+    <ng-container *ngIf="selectedTag">
+        <span> / {{selectedTag}} </span>
+
+    </ng-container>
+
+
+</div>
+
+
+    
+    @if(recipesList.length!=0){
+        <div class="gridContainer" @fadeInOut>
+            <app-recipe-card 
+            *ngFor="let recipe of recipesList"
+            [recipe]="recipe"
+            (refreshParent)="loadData(page,limit)"
+            (filterTag)="loadTagData($event,page,limit)"
+            >
+
+            </app-recipe-card>
+        </div>
+    }
+    
+
+    @else {
+        <div class="empty-container">
+            <h1>No recipes yet!</h1>
+            <img [src]="closedIcon" class="closedImg">
+        </div>
+        
+    }
+
+
+
+
+
+<mat-paginator [length]="totalDocs"
+              [pageSize]="limit"
+              [pageSizeOptions]="[1,2,3,5, 10, 25]"
+              (page)="onPageChange($event)"
+              aria-label="Select page">
+</mat-paginator>
+

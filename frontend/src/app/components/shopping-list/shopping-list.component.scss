@@ -1,0 +1,219 @@
+.contentContainer{
+
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   //justify-content: center;
+
+}
+
+.contentContainer > h1{
+    margin-top: 20px;
+}
+
+
+.plannedRecipesContainer{
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 800px;
+    
+}
+
+.divider {
+    margin: 0.5rem auto 1rem auto;
+    width: 60%;
+    height: 1px;
+    background-color: #ccc;
+    border-radius: 1px;
+}
+
+.shoppingList{
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 82vw; 
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+
+td,th{
+
+    text-align: center;
+    border-bottom: 1px solid #000000;
+    //border-top: 1px solid #ccc;
+    /*min-width: 70px;*/
+    height: 70px;
+    min-width: 70px;
+
+}
+
+tr{
+    margin: 0;
+}
+
+
+
+tbody tr:hover{
+    background-color: var(--color3);
+    cursor: pointer;
+}
+
+.recipe{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin:20px;
+    width: 200px;
+    height: 250px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    
+    position: relative;
+    transition: transform 0.4s ease;
+    transform-origin: top center;
+
+}
+ .u, .d{
+
+
+    text-align: center;
+ }
+
+ .m{
+    margin: 0.2rem auto 1rem auto;
+    width: 60%;
+    height: 1px;
+    background-color: #ccc;
+    border-radius: 1px;
+ }
+
+
+ .pin{
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background-color: rgb(194, 133, 143);
+    border: 2px solid rgb(194, 133, 143);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+ }
+
+ .recipe:hover{
+    transform: rotate(5deg) translateX(10px);
+    cursor: pointer;
+    //background-color: #000000;
+ }
+
+ .buttonContainer{
+    display: flex;
+    margin-left: auto;
+
+ }
+
+ .iconButton{
+    background-color: #f8f1f1;
+    border-radius: 4px;
+    border: 1px solid #fff;
+    margin: 10px;
+
+ }
+ .icon-display{
+    transform: scale(1.5);
+    //color:rgb(194, 133, 143);
+ }
+
+ 
+span{
+    display: inline-block;
+
+    padding-top: 7px;
+    padding-left: 10px;
+}
+
+
+ //   lista cu ingrediente 
+
+
+
+ .shopping-grid {
+    width: 80%;
+    //max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    //background-color: #781212;
+}
+
+.shopping-card {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 1rem;
+    //border: 2px solid rgb(95, 89, 90);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.shopping-card:hover {
+    transform: translateY(-4px);
+    background-color: #f9f9f9;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-name {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: #333;
+}
+
+.item-details {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.checkmark {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: rgb(116, 206, 128);
+    cursor: pointer;
+}
+
+.own-icon{
+    height: 100px;
+}
+
+.empty-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

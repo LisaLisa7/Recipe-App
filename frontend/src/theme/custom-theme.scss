@@ -1,0 +1,77 @@
+@use '@angular/material' as mat;
+@include mat.core();
+
+/*
+$my-primary: mat.define-palette(mat.$indigo-palette, 500);
+$my-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+
+// The "warn" palette is optional and defaults to red if not specified.
+$my-warn: mat.define-palette(mat.$red-palette);
+
+$my-theme: mat.define-light-theme((
+ color: (
+   primary: $my-primary,
+   accent: $my-accent,
+   warn: $my-warn,
+ ),
+ typography: mat.define-typography-config(),
+ density: 0,
+));
+
+
+*/
+
+$my-rose-color: rgb(194, 133, 143);
+
+$my-primary-palette: (
+  50: $my-rose-color,
+  100: $my-rose-color,
+  200: $my-rose-color,
+  300: $my-rose-color,
+  400: $my-rose-color,
+  500: $my-rose-color, // <- default
+  600: $my-rose-color,
+  700: $my-rose-color,
+  800: $my-rose-color,
+  900: $my-rose-color,
+  A100: $my-rose-color,
+  A200: $my-rose-color,
+  A400: $my-rose-color,
+  A700: $my-rose-color,
+  contrast: (
+    50: white,
+    100: white,
+    200: white,
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: white,
+    A200: white,
+    A400: white,
+    A700: white,
+  )
+);
+
+$my-primary: mat.define-palette($my-primary-palette, 500);
+
+$my-theme: mat.define-light-theme((
+  color: (
+    primary: $my-primary,
+    accent: mat.define-palette(mat.$pink-palette, A200),
+    warn: mat.define-palette(mat.$red-palette),
+  )
+));
+/*
+:root {
+  --color-primary: #{mat.get-color-from-palette($my-primary, 500)};
+}
+  */
+
+
+@include mat.list-theme($my-theme);
+@include mat.stepper-theme($my-theme);
+

@@ -1,0 +1,21 @@
+<div *ngIf="isLoading">
+    <h1>Loading recipes...</h1>
+</div>
+
+<div *ngIf="!isLoading" class="gridContainer" @fadeInOut>
+
+    @if(recipes.length!=0){
+        <app-recipe-card
+        *ngFor="let recipe of recipes"
+        [recipe]="recipe">
+
+    </app-recipe-card>
+    }
+    @else{
+        <div class="empty-container">
+            <h1>No recipes yet!</h1>
+        </div>
+    }
+    
+    
+</div>

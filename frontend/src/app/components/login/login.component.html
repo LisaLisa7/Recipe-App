@@ -1,0 +1,30 @@
+<div class="mainContent">
+
+    <div class="logoContainer">
+        <h1>The Stirring Spoon</h1>
+    </div>
+
+
+    <form >
+        <mat-form-field>
+            <mat-label>Username</mat-label>
+            <input name="Username" matInput type="text" [(ngModel)]="formData.username">
+        </mat-form-field>
+        
+
+        <mat-form-field>
+            <mat-label>Password</mat-label>
+            <input name="Password" matInput type="password" [(ngModel)]="formData.password">
+        </mat-form-field>
+        
+
+        <button mat-raised-button type="submit" (click)="login()">
+            Login
+        </button>
+        <a href="/register">Register</a>
+
+    </form>
+
+    <p style="color: white; margin-top: 20px;">{{message}}</p>
+</div>
+

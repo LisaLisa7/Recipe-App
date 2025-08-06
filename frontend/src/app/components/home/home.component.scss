@@ -1,0 +1,31 @@
+.grid-content-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin: 50px;
+    align-items: center;
+    justify-content: center;
+    height: inherit;
+    
+}
+
+table{
+    text-align: center;
+    background-color: #fff9c4; 
+    border: 1px solid #f6e05e;
+    border-radius: 8px;
+    box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.1);
+    transform: rotate(-1deg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    min-height: 200px;
+    font-family: 'Segoe UI', sans-serif;;
+}
+
+table:hover{
+
+    transform: rotate(0deg) scale(1.03);
+    box-shadow: 5px 8px 16px rgba(216, 215, 215, 0.15);
+
+}
+
+

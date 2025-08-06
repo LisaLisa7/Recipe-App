@@ -1,0 +1,36 @@
+form{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    
+}
+
+.mat-radio-outer-circle {
+  border-radius: 0%;
+}
+
+.starButtons{
+    display: flex;
+    flex-direction: row;
+    gap:10px;
+}
+
+mat-icon:hover{
+    color: yellow;
+}
+
+
+.starButtons button {
+  font-size: 32px;
+  color: #ccc;
+}
+
+.starButtons button.mat-warn {
+  color: rgb(194, 133, 143);
+}
+
+.submitButton{
+    background-color: rgb(194, 133, 143);
+    color: white;
+}
+

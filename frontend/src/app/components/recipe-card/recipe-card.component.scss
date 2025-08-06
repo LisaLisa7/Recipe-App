@@ -1,0 +1,128 @@
+.recipeCard{
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    box-sizing: border-box; 
+    width: 300px;
+    min-height: 500px;
+    height: auto;
+
+    
+}
+
+
+.recipeCard:hover{
+    transform: scale(1.1);
+    .deleteButton{
+            visibility: visible;
+        }
+    
+}
+
+img:hover{
+    cursor: pointer;
+}
+
+
+.recipeHeader {
+    display: flex;
+    flex-direction: column;
+
+    
+    
+}
+
+/*
+.recipeHeader > div:first-child {
+    
+
+}
+*/
+
+.buttonContainer{
+    display: flex;
+    justify-content: space-between;
+}
+
+.deleteButton{
+    background: none;
+    border: none;
+    visibility: hidden;
+
+    :hover{
+        cursor: pointer;
+        transform: scale(1.2);
+    }
+}
+
+
+.recipeHeader > div:last-child {
+    text-align: center;
+}
+
+
+.favButton{
+    //font-size: 30px;
+    font-family: 'CustomFont';
+    color: #ccc;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    
+}
+
+.favButton:hover{
+    transform: scale(1.5);
+}
+
+.favButton.favorite {
+  color: rgb(194, 133, 143);
+}
+
+
+
+.recipeImg{
+    height: 150px;
+    width: 80%;
+}
+
+.imageContainer{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    
+}
+
+
+.details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    
+}
+
+.tag {
+  display: inline-block;
+  background-color: rgb(194, 133, 143); 
+  color: #ffffff;
+  padding: 4px 8px;
+  margin-right: 6px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.pictogram{
+    height: 20px;
+}
+
+.tag:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+    /*
+    background-color: rgb(188, 188, 188);
+    color: rgb(0, 0, 0);
+    */
+}

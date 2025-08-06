@@ -1,0 +1,45 @@
+<div class="entriesContainer" @fadeInOut>
+
+    @if(triedRecipes.length!=0){
+
+         @for(i of triedRecipes; track i){
+
+        <div class="entry-card" (click)="openPatchDialog(i)" >
+            
+            <p>{{i.createdAt | date: 'dd-MM-yy' }}</p>
+            <h2>{{i.recipeTitle}}</h2>
+                     
+            <div class="ratingContainer" >
+
+                @for(_ of getStarElements(i.rating); track _){
+                    <mat-icon style="color: gold;">star</mat-icon>
+                }
+
+                @for(_ of getStarElements(5-i.rating); track _){
+                    <mat-icon style="color:gray" >star</mat-icon>
+                }
+
+
+            </div>
+
+            <p>{{i.feedback}}</p>
+
+            @if(i.success){
+                <mat-icon class="successIcon" style="color: green;">check_circle</mat-icon>
+            }
+            @else {
+                <mat-icon class="successIcon" style="color:red">close</mat-icon>
+            }
+            </div>
+
+            
+        }
+
+    }
+    @else {
+        <div class="empty-container">
+            <h1>No entries yet!</h1>
+        </div>
+    }
+
+</div>

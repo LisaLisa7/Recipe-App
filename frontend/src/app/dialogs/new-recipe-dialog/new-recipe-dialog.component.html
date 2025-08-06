@@ -1,0 +1,156 @@
+<div class="dialog">
+
+    <div mat-dialog-title class="dialogTitle">{{ forEditing ? 'Edit Recipe' : 'New Recipe'}}</div>
+    <div mat-dialog-content>
+
+        <mat-spinner *ngIf="isLoading"></mat-spinner>
+        
+        <form *ngIf="!isLoading" [formGroup]="recipeForm" (ngSubmit)="submit()">
+            <mat-form-field appearance="outline">
+                <mat-label>Title</mat-label>
+                <input matInput formControlName="title" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Description</mat-label>
+                <textarea matInput formControlName="description"></textarea>
+            </mat-form-field>
+
+
+            <mat-form-field appearance="outline">
+                <mat-label>Category</mat-label>
+                <mat-select formControlName="category">
+                    @for ( c of categoriesList; track c){
+                        <mat-option [value]="c">{{c}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <!-- Ingredient Chips -->
+
+            <mat-form-field appearance="outline">
+                <mat-label>Ingredients</mat-label>
+                <mat-chip-grid #ingredientGrid formArrayName="ingredients">
+                <mat-chip-row
+                    *ngFor="let ctrl of ingredientsArray.controls; let i = index"
+                    [editable]="true"
+                    (removed)="removeChipFromArray(ingredientsArray, i)"
+                    (edited)="editIngredient(i,$event)">
+                    
+                    {{ ctrl.value }}
+                    <button matChipRemove>
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                </mat-chip-row>
+                <input 
+                    placeholder="Add ingredient"
+                    [matChipInputFor]="ingredientGrid"
+                    [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                    (matChipInputTokenEnd)="addChipToArray(ingredientsArray, $event)"
+                />
+                </mat-chip-grid>
+            </mat-form-field>
+
+            <!-- Instructions drag and drop -->
+            <div class="instruction-container" cdkDropList (cdkDropListDropped)="dropStep($event)">
+                <p>Instructions</p>
+                <div *ngFor="let stepCtrl of instructionsArray.controls; let i = index" cdkDrag class="instruction-item">
+                    <mat-form-field appearance="fill" class="step-field">
+                    <mat-label>Step {{ i + 1 }}</mat-label>
+                    <textarea
+                        matInput
+                        rows="2"
+                        [formControl]="stepCtrl"
+                    ></textarea>
+                    </mat-form-field>
+
+                    <button mat-icon-button color="warn" (click)="removeStep(i)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                    <mat-icon class="drag-handle" cdkDragHandle>drag_indicator</mat-icon>
+                </div>
+
+                <button mat-stroked-button (click)="addStep()" type="button"  class="stepButton">
+                    Add Step
+                </button>
+            </div>
+
+
+            <!-- Number inputs -->
+            <mat-form-field appearance="outline">
+                <mat-label>Prep Time (minutes)</mat-label>
+                <input type="number" matInput formControlName="prepTime" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Cooking Time (minutes)</mat-label>
+                <input type="number" matInput formControlName="cookingTime" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Serving Size (portions)</mat-label>
+                <input type="number" matInput formControlName="servingSize" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Calories (kcal)</mat-label>
+                <input type="number" matInput formControlName="calories" />
+            </mat-form-field>
+
+            <!-- Difficulty  Select -->
+            <mat-form-field appearance="outline">
+                <mat-label>Difficulty</mat-label>
+                <mat-select formControlName="difficulty">
+                <mat-option value="Easy">Easy</mat-option>
+                <mat-option value="Medium">Medium</mat-option>
+                <mat-option value="Hard">Hard</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <!-- Tags Chips -->
+
+            <mat-form-field appearance="outline">
+                <mat-label>Tags</mat-label>
+                <mat-chip-grid #tagsGrid formArrayName="tags">
+                <mat-chip-row
+                    *ngFor="let ctrl of tagsArray.controls; let i = index"
+                    [editable]="true"
+                    (removed)="removeChipFromArray(tagsArray, i)">
+
+                    {{ ctrl.value }}
+                    <button matChipRemove>
+                    <mat-icon>cancel</mat-icon>
+                    </button>
+
+                </mat-chip-row>
+                <input
+                    placeholder="Add tag"
+                    [matChipInputFor]="tagsGrid"
+                    [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                    (matChipInputTokenEnd)="addChipToArray(tagsArray, $event)"
+                />
+                </mat-chip-grid>
+            </mat-form-field>
+
+            <!-- Img input  -->
+
+            <input  type="file" accept="image/png, image/jpeg"
+            #fileUpload
+            (change)="onFileSelected($event)">
+
+            <button *ngIf="forEditing" 
+            class="changeButton" type="button" 
+            mat-raised-button 
+            (click)="changePhoto()">
+                Change Photo?
+            </button>
+                
+
+            <button class="submitButton" mat-raised-button type="submit">Submit</button>
+
+        </form>
+        
+    </div>
+    
+
+</div>

@@ -1,0 +1,16 @@
+
+<div mat-dialog-title class="dialogTitle">Are you sure you want to delete the recipe <b>{{name}}</b>  ?</div>
+
+<div mat-dialog-content>
+    <div class="buttonContainer">
+
+        <button mat-stroked-button
+        type="button" class="confirmButton"
+         (click)="confirmClose('no')">No</button>
+        <button mat-stroked-button 
+        type="button" class="confirmButton"
+        (click)="confirmClose('yes')">Yes</button>
+
+
+    </div>
+</div>

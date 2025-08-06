@@ -1,0 +1,84 @@
+<div class="contentContainer" @fadeInOut>
+
+    <h1>Planned Recipes</h1>
+
+    
+    <div class="plannedRecipesContainer" >
+
+        <button (click)="prev()" [disabled]="startIndex === 0" mat-icon-button>
+            <mat-icon>keyboard_arrow_left</mat-icon>
+        </button>
+
+        @if(visibleRecipes.length > 0)
+        {
+            @for(r of visibleRecipes; track r; let idx = $index){
+
+            <div  class="recipe" (click)="openPlannedRecipeDialog(r)">
+            <div class="pin"> </div>
+            <div class="u">
+                <h1>{{r.title}}</h1>
+            </div>
+            <div class="divider"></div>
+
+            <div class="d">
+                <p>{{r.description}}</p>
+            </div>
+
+            </div>
+
+            }
+        }
+        @else {
+            <div>
+                <img class="own-icon"[src]="closedIcon">
+            </div>
+            
+        }
+                
+
+        <button mat-icon-button  (click)="next()" [disabled]="startIndex + visibleNr >= recipeList.length">
+            <mat-icon>keyboard_arrow_right</mat-icon>
+        </button>
+
+        
+
+    </div>
+    
+    <h1>Ingredients needed</h1>
+    <button [disabled]="recipeList.length === 0"  mat-button class="iconButton" (click)="downloadList()">
+        <mat-icon class="icon-display">save_alt</mat-icon>
+        <span>Save as pdf</span>
+    </button>
+
+
+    <div class="shopping-grid">
+        
+
+        @if(shoppingList.length > 0){
+            @for(item of shoppingList ; track item){
+            <div class="shopping-card">
+                <div class="info">
+                <p class="item-name">{{ item.item }}</p>
+                <p class="item-details">{{ item.quantity }} {{ item.unit }}</p>
+                </div>
+                <input type="checkbox" class="checkmark">
+            </div>
+            }
+        }
+        @else{
+
+            <div class="empty-container">
+                <h3 style="margin-top: 100px;">{{shoppingListMessage}}</h3>
+                
+            </div>
+        }
+
+        
+
+        
+    </div>
+
+
+
+</div>
+

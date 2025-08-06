@@ -1,0 +1,47 @@
+<mat-toolbar color="primary" >
+    <!--<div class="buttonContainer">-->
+        <button mat-button routerLink="/"
+            [class.selected]="selected === 'home'"
+            (click)="load('home')"
+        > home
+        </button>
+
+        <button mat-button routerLink="/recipes"
+            [class.selected]="selected === 'recipes'"
+            (click)="load('recipes')"
+        >
+            My recipes
+        </button>
+
+        <button mat-button routerLink="/favorites"
+            [class.selected]="selected === 'favs'"
+            (click)="load('favs')"
+        >
+            Favorites
+        </button>
+
+        <button mat-button routerLink="/trials"
+            [class.selected]="selected === 'trials'"
+            (click)="load('trials')"
+        >
+            Trial&Error
+        </button>
+
+        <button mat-button routerLink="/shopping-list"
+            [class.selected]="selected === 'shopping'"
+            (click)="load('shopping')"
+        >
+            Shopping List
+        </button>
+
+        <button mat-button routerLink="/profile"
+            [class.selected]="selected === 'profile'"
+            (click)="load('profile')"
+        >
+            Profile
+        </button>
+
+
+    <!--</div> -->
+
+</mat-toolbar>

@@ -1,0 +1,27 @@
+# .gitignore
+
+# Node.js
+backend/node_modules/
+backend/uploads/
+
+#frontend
+
+
+
+
+#python part
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.idea/
+venv/
+env/
+
+
+# OS and IDE
+.DS_Store
+*.log
+.vscode/
+*.env

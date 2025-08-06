@@ -1,0 +1,47 @@
+<div class="converter-container">
+  <h2>Baking Measurement Converter</h2>
+
+  <form (ngSubmit)="convert()" class="converter-form">
+
+    <label for="amount">Amount</label>
+    <input
+      id="amount"
+      type="number"
+      [(ngModel)]="amount"
+      name="amount"
+      placeholder="Enter amount"
+      min="0"
+      required
+    />
+
+    <label for="from">From Unit</label>
+    <select [(ngModel)]="fromUnit" name="from" id="from" required>
+      <option *ngFor="let unit of allUnits" [value]="unit">{{ unit }}</option>
+    </select>
+
+    <label for="to">To Unit</label>
+    <select [(ngModel)]="toUnit" name="to" id="to" required>
+      <option *ngFor="let unit of allUnits" [value]="unit">{{ unit }}</option>
+    </select>
+
+    <div *ngIf="ingredientRequired">
+      <label for="ingredient">Ingredient</label>
+      <select
+        [(ngModel)]="selectedIngredient"
+        name="ingredient"
+        id="ingredient"
+        required
+      >
+        <option *ngFor="let ing of ingredients" [value]="ing">
+          {{ ing }}
+        </option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="!isConversionValid()">Convert</button>
+  </form>
+
+  <div *ngIf="result !== null" class="result-box">
+    <strong>Result:</strong> {{ result }} {{ toUnit }}
+  </div>
+</div>

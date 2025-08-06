@@ -1,0 +1,39 @@
+<div class="recipeCard" >
+
+    
+    <div class="recipeHeader">
+        <div class="buttonContainer">
+            <div>
+                <button class="deleteButton" (click)="openConfirmDialog(recipe.title,recipe._id)"><mat-icon>delete</mat-icon></button>
+                <button class="deleteButton" (click)="openModifyDialog()"><mat-icon>edit</mat-icon></button>
+            </div>
+            <div>
+            <button class="favButton" [ngClass]="{ 'favorite': recipe.favourite }"
+                    (click)="toggleFav(recipe._id)"
+                    ><mat-icon>favorite border icon</mat-icon>
+            </button>
+            </div>
+            
+        </div>
+        <div>
+            <h1>{{recipe.title}}</h1>
+        </div>
+               
+    </div>
+
+    <div class="imageContainer">
+        <img *ngIf="recipe.imageUrl"class="recipeImg" [src]="this.apiUrl + recipe.imageUrl"  [routerLink]="['/recipes', recipe._id]">
+    </div>
+
+
+    <div class="details">
+
+        <h3>Category : {{recipe.category}}  <span><img class="pictogram" src="/assets/desert.svg"></span></h3>
+        <h3>Cooking time : {{recipe.cookingTime}} <span><img class="pictogram" src="/assets/time.svg"></span>   </h3>
+        <h3>Difficulty: {{recipe.difficulty}} <span><img class="pictogram" src="/assets/diff.svg"></span> </h3>
+        
+        <h3>Tags: <span *ngFor="let tag of recipe.tags" class="tag" (click)="filterByTag(tag)"> {{tag}} </span></h3>
+    </div>
+      
+
+</div>

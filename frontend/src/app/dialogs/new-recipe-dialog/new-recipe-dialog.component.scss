@@ -1,0 +1,38 @@
+form{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+}
+
+.dialogTitle{
+    text-align: center;
+}
+
+
+.step-field{
+    width: 80%;
+    //background-color: antiquewhite;
+}
+
+
+.stepButton{
+    width: 100%;
+    margin-bottom: 20px;
+    
+    background-color: rgb(194, 133, 143);
+    color: white;
+
+}
+
+.submitButton{
+    background-color: rgb(194, 133, 143);
+    color: white;
+    margin-top: 20px;
+}
+
+.changeButton{
+    background-color: rgb(194, 133, 143);
+    color: white;
+    margin-top: 20px;
+}
+

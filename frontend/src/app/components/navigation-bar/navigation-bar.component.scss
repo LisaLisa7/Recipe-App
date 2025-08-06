@@ -1,0 +1,33 @@
+button.selected{
+    border-bottom: 5px solid rgb(54, 9, 45);
+    
+    border-radius: 0;
+    
+}
+
+button{
+    font-family: 'CustomFont';
+    font-size: 20px;
+    flex : 1;
+    height: 60px;
+    transition: border-color 0.3s ease, border-width 0.3s ease;
+
+
+}
+
+
+// toolbar e deja display:flex
+mat-toolbar{
+    background-color: rgb(194, 133, 143);
+    height: auto;
+}
+
+@media (max-width:600px){
+    mat-toolbar{
+        flex-direction: column;
+    }
+
+    mat-toolbar button{
+        width: 100%;
+    }
+}
